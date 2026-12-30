@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "AZ Reborn Leaderboards by Patch (unofficial)",
+  "short_name": "Patch Leaderboards",
+  "version": "1.5.0",
+  "description": "The Azeroth Survivors Reborn leaderboards in the look of the in-game window, with a filter for the patch a run was made on.",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_title": "Leaderboards by patch"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://azreborn.com/*"
+      ],
+      "js": [
+        "site-button.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://azreborn.com/*"
+      ],
+      "js": [
+        "site-ready.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "host_permissions": [
+    "https://azreborn.com/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "board.html"
+      ],
+      "matches": [
+        "https://azreborn.com/*"
+      ]
+    }
+  ],
+  "cross_origin_embedder_policy": {
+    "value": "credentialless"
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage"
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5PBn4BUn6F0p3xhxbLxtHe5CFui64cMHIxg3bYgTG+tJZVhghzsm1XmgbIme6yzyRDxnf+xjyDG+rziY5Z42jcTY+sRiXCkby6OISc6Djqj36ILIh5HtrAws723bWGdraP2tpjM/oThGvQcvKLpR+2Qc8XgxZwDZ58Z5HPo9Y2jwd+ojvkwOytVeQf3ER8i6CJSH+C7gP3U6CsIStha1bIoRc+rUsVetebi241y2plGCWcj7rLKj1Hgw6sV3FuDm72ABzT73Y1RauzyEhAXGnKPQo9hSPugemGMyLegmh8+KFPhcLEptvbLa4Jt9dUPsah/YKGPdk0US2ofZtu2pFwIDAQAB"
+}

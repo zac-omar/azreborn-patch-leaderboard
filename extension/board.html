@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The only place the data comes from. A hosted copy would point this at a server allowed to read the boards. -->
+<meta name="board-api" content="https://azreborn.com">
+<meta name="referrer" content="no-referrer">
+<title>Leaderboards by patch</title>
+<link rel="icon" href="icon48.png">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<main class="window">
+  <p id="update" hidden><span></span> <button type="button" class="hex" hidden>Finish update</button><a class="hex" target="_blank" rel="noopener" hidden>Download</a></p>
+  <header class="top">
+    <h1>Leaderboards</h1>
+    <nav id="tabs" role="tablist" aria-label="Board type"></nav>
+    <button type="button" id="shame" class="hex" aria-pressed="false">Board of Shame</button>
+  </header>
+  <div class="classes">
+    <div id="classes" role="radiogroup" aria-label="Class"></div>
+    <div class="right"><button type="button" id="scan-now" class="hex" hidden>Update all</button>
+    <label id="discord-box"><input type="checkbox" id="discord"><img src="discord.svg" alt="" width="20" height="20"> Discord players only</label></div>
+  </div>
+  <div id="filters"></div>
+  <div id="who" hidden>
+    <form id="add"><label for="add-name">Add player</label><div><input id="add-name" list="names" maxlength="16" autocomplete="off" spellcheck="false" placeholder="name"><button class="hex">Add</button></div></form>
+    <datalist id="names"></datalist>
+    <div><span class="cap">Players</span><div id="picked"></div></div>
+    <div id="sort"></div>
+  </div>
+  <div id="event" hidden><h2></h2><p></p></div>
+  <section id="board" aria-live="off">
+    <div id="head"></div>
+    <div id="rows" tabindex="0" aria-label="Ranking"></div>
+    <div id="mine" hidden></div>
+  </section>
+  <footer>
+    <p id="note"></p>
+    <label id="scan-box" hidden><input type="checkbox" id="scan"> Scan Mythic <span id="scan-state"></span></label>
+    <label>Your hero <input id="me" maxlength="16" autocomplete="off" spellcheck="false" placeholder="name"></label>
+    <span id="live"></span>
+  </footer>
+</main>
+<p id="backup" hidden><span>Saved runs are kept in this browser only.</span> <button type="button" id="backup-save">Save backup</button> <button type="button" id="backup-load">Load backup</button><input type="file" id="backup-file" accept=".json,application/json" hidden></p>
+<p class="legal">Unofficial fan tool. Live data from <a href="https://azreborn.com/leaderboards" target="_blank" rel="noopener">azreborn.com</a>. Not made by the Azeroth Survivors Reborn team or Blizzard Entertainment.</p>
+<div id="card" role="tooltip" hidden></div>
+<script type="module" src="board.js"></script>
+</body>
+</html>
